@@ -12,9 +12,11 @@ import {
 } from "drizzle-orm/pg-core";
 import type {
   AmeacaCronica,
+  ConexaoInvestigacao,
   FichaDados,
   ItemIniciativa,
   MapaTaticoEstado,
+  NodoInvestigacao,
   RegistroRolagemFicha,
   ResultadoRolagemMestre,
 } from "@/types/ficha";
@@ -149,4 +151,33 @@ export const rolagensJogadoresPublicas = pgTable(
       table.createdAt
     ),
   ]
+);
+
+export const masterQuadrosInvestigacao = pgTable(
+  "master_quadros_investigacao",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    campanhaId: uuid("campanha_id"),
+    subgrupoId: uuid("subgrupo_id").references(() => cronicaSubgrupos.id, {
+      onDelete: "set null",
+    }),
+    subgrupoNome: text("subgrupo_nome").notNull().default(""),
+    titulo: text("titulo").notNull(),
+    descricao: text("descricao").notNull().default(""),
+    visivelJogadores: boolean("visivel_jogadores").notNull().default(true),
+    permitirEdicaoJogadores: boolean("permitir_edicao_jogadores")
+      .notNull()
+      .default(true),
+    nodos: jsonb("nodos")
+      .$type<NodoInvestigacao[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    conexoes: jsonb("conexoes")
+      .$type<ConexaoInvestigacao[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("master_quadros_inv_subgrupo_idx").on(table.subgrupoId)]
 );

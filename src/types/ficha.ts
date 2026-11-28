@@ -369,3 +369,69 @@ export interface FichaResumoOnline {
   created_at: string;
   dados: FichaDados;
 }
+
+export type CategoriaNodoInvestigacao =
+  | "pista"
+  | "suspeito"
+  | "local"
+  | "faccao"
+  | "alvo"
+  | "evidencia"
+  | "hipotese"
+  | "pilar";
+
+export type StatusNodoInvestigacao =
+  | "confirmado"
+  | "hipotese"
+  | "perigo"
+  | "incognita"
+  | "descartado";
+
+export type CorFioInvestigacao =
+  | "vermelho"
+  | "ambar"
+  | "azul"
+  | "verde"
+  | "roxo"
+  | "cinza";
+
+export interface NodoInvestigacao {
+  id: string;
+  titulo: string;
+  subtitulo: string;
+  descricao: string;
+  categoria: CategoriaNodoInvestigacao;
+  status: StatusNodoInvestigacao;
+  x: number;
+  y: number;
+  ocultoJogadores: boolean;
+  criadoPor: string;
+  entidadeOrigemId?: string;
+  alvoOrigemId?: string;
+}
+
+export interface ConexaoInvestigacao {
+  id: string;
+  origemId: string;
+  destinoId: string;
+  rotulo: string;
+  cor: CorFioInvestigacao;
+  tracejado: boolean;
+  ocultoJogadores: boolean;
+  criadoPor: string;
+}
+
+export interface QuadroInvestigacao {
+  id: string;
+  campanhaId: string | null;
+  subgrupoId: string | null;
+  subgrupoNome: string;
+  titulo: string;
+  descricao: string;
+  visivelJogadores: boolean;
+  permitirEdicaoJogadores: boolean;
+  nodos: NodoInvestigacao[];
+  conexoes: ConexaoInvestigacao[];
+  createdAt: string;
+  updatedAt: string;
+}

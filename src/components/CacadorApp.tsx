@@ -21,6 +21,7 @@ import {
   Lock,
   LogOut,
   Menu,
+  Network,
   PlusCircle,
   Save,
   Shield,
@@ -37,6 +38,7 @@ import { AbaExtras } from "@/components/abas/AbaExtras";
 import { AbaHabilidades } from "@/components/abas/AbaHabilidades";
 import { AbaIdentidade } from "@/components/abas/AbaIdentidade";
 import { AbaIniciativa } from "@/components/abas/AbaIniciativa";
+import { AbaInvestigacao } from "@/components/abas/AbaInvestigacao";
 import { AbaPrevia } from "@/components/abas/AbaPrevia";
 import { AbaRolagem } from "@/components/abas/AbaRolagem";
 import { AbaTrunfos } from "@/components/abas/AbaTrunfos";
@@ -73,6 +75,7 @@ type EtapaId =
   | "extras"
   | "dano"
   | "rolagem"
+  | "investigacao"
   | "iniciativa"
   | "xp"
   | "preview";
@@ -86,6 +89,7 @@ const ABAS_LABELS: Record<EtapaId, string> = {
   extras: "Extras",
   dano: "Danos",
   rolagem: "Rolagens e Grid",
+  investigacao: "Investigação",
   iniciativa: "Iniciativa",
   xp: "XP",
   preview: "Prévia",
@@ -105,6 +109,7 @@ const ETAPAS_GERENCIAR: EtapaId[] = [
   "preview",
   "dano",
   "rolagem",
+  "investigacao",
   "iniciativa",
   "xp",
   "extras",
@@ -119,6 +124,7 @@ const ETAPAS_ADMIN_EDIT: EtapaId[] = [
   "extras",
   "dano",
   "rolagem",
+  "investigacao",
   "iniciativa",
   "xp",
   "preview",
@@ -1425,6 +1431,16 @@ export function CacadorApp() {
           {etapaAtiva === "iniciativa" && (
             <AbaIniciativa autenticado={Boolean(user)} />
           )}
+          {etapaAtiva === "investigacao" && (
+            <AbaInvestigacao
+              ficha={ficha}
+              subgrupoId={subgrupoCronica.id}
+              subgrupoNome={subgrupoCronica.nome}
+              autenticado={Boolean(user)}
+              isAdmin={Boolean(user?.isAdmin)}
+              onNotify={notificar}
+            />
+          )}
           {etapaAtiva === "xp" && (
             <AbaXp
               ficha={ficha}
@@ -1447,13 +1463,14 @@ export function CacadorApp() {
       {modoTela === "gerenciar" && !adminEditandoFicha && (
         <nav
           aria-label="Navegação rápida da ficha no celular"
-          className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0c0c0f]/95 backdrop-blur-md border-t border-zinc-800/90 grid grid-cols-6 px-1 py-1.5"
+          className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0c0c0f]/95 backdrop-blur-md border-t border-zinc-800/90 grid grid-cols-7 px-1 py-1.5"
         >
           {(
             [
               { id: "preview", label: "Ficha", icon: FileText },
               { id: "dano", label: "Danos", icon: HeartPulse },
               { id: "rolagem", label: "Rolagem", icon: Dices },
+              { id: "investigacao", label: "Pistas", icon: Network },
               { id: "iniciativa", label: "Iniciat.", icon: ListOrdered },
               { id: "xp", label: "XP", icon: Sparkles },
               { id: "extras", label: "Extras", icon: BookOpen },
